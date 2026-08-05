@@ -1,0 +1,15 @@
+groups:
+  - name: memory-pressure-alerts
+    rules:
+      - alert: HighHeapMemoryUsage
+        expr: >-
+          sum(jvm_memory_used_bytes{job="memory-demo-app", area="heap"})
+          /
+          sum(jvm_memory_max_bytes{job="memory-demo-app", area="heap"}) > 0.70
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: JVM heap usage is above 70%
+          description: The application is retaining memory above the configured alert threshold.
+

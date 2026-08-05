@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: monitoring
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+memory:
+  pressure:
+    target-bytes: 134217728
+    chunk-size-bytes: 2097152
+    interval-ms: 100
